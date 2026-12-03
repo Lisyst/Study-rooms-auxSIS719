@@ -117,7 +117,7 @@ export class StudyRoomsCLI {
     this.io.write("\n======================================");
     this.io.write(" STUDY ROOMS - RESERVATION SYSTEM");
     this.io.write("======================================");
-    this.io.write("Autor: Sergio Moises Apaza Caballero");
+    this.io.write("Autor: Lised Ariane Salazar Huanaco");
     this.io.write(
       `Horario: ${formatTime(policy.openingHour * 60)} - ` +
         `${formatTime(policy.closingHour * 60)}`,

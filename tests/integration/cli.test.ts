@@ -63,7 +63,7 @@ describe("CLI adapter", () => {
 
     const output = app.outputs.join("\n");
 
-    expect(output).toContain("Sergio Moises Apaza Caballero");
+    expect(output).toContain("Lised Ariane Salazar Huanaco");
     expect(output).toContain("08:00 - 18:00");
     expect(output).toContain("Duración máxima: 3 horas");
     expect(app.io.close).toHaveBeenCalledOnce();
