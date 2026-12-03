@@ -25,17 +25,14 @@ export class CreateReservationService implements CreateReservationUseCase {
   ) {}
 
   async execute(command: CreateReservationCommand): Promise<Reservation> {
-    // 1. Validar la duración y el horario.
     validateDuration(command.durationMinutes);
     validateBusinessHours(command.startMinute, command.durationMinutes);
 
-    // 2. Crear la entidad con sus datos válidos.
     const reservation = createReservation({
       ...command,
       id: this.ids.generate(),
     });
 
-    // 3. Impedir reservas en el pasado usando Clock.
     const now = this.clock.now();
 
     if (
@@ -45,25 +42,16 @@ export class CreateReservationService implements CreateReservationUseCase {
       throw new DomainError("No se puede reservar una sala en el pasado.");
     }
 
-    // 4. Comprobar que la sala existe.
     const room = await this.rooms.findById(reservation.roomId);
 
     if (!room) {
       throw new DomainError("La sala solicitada no existe.");
     }
 
-    // 5. Buscar reservas activas y comprobar conflictos.
-    const existing = await this.reservations.findActiveByRoomAndDate(
-      reservation.roomId,
-      reservation.date,
+    await this.reservations.createWithValidation(reservation, (existing) =>
+      validateNoOverlap(reservation, existing),
     );
 
-    validateNoOverlap(reservation, existing);
-
-    // 6. Guardar la reserva.
-    await this.reservations.save(reservation);
-
-    // 7. Notificar al solicitante.
     await this.notifier.notify({
       recipientName: reservation.requesterName,
       recipientEmail: reservation.requesterEmail,

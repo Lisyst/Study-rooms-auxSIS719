@@ -26,23 +26,11 @@ function setup() {
 
   const registerRoom = new RegisterRoomService(rooms, ids);
 
-  const createReservation = new CreateReservationService(
-    rooms,
-    reservations,
-    notifier,
-    clock,
-    ids,
-  );
+  const createReservation = new CreateReservationService(rooms, reservations, notifier, clock, ids);
 
-  const cancelReservation = new CancelReservationService(
-    reservations,
-    notifier,
-  );
+  const cancelReservation = new CancelReservationService(reservations, notifier);
 
-  const getSchedule = new GetRoomScheduleService(
-    rooms,
-    reservations,
-  );
+  const getSchedule = new GetRoomScheduleService(rooms, reservations);
 
   return {
     rooms,
@@ -135,9 +123,7 @@ describe("In-memory adapters integration", () => {
         startMinute: 9 * 60,
         durationMinutes: 60,
       }),
-    ).rejects.toThrow(
-      "No se puede reservar una sala en el pasado.",
-    );
+    ).rejects.toThrow("No se puede reservar una sala en el pasado.");
   });
 
   it("removes cancelled reservations from the active schedule", async () => {

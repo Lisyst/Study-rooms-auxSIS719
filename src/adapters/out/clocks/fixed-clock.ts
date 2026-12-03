@@ -1,7 +1,4 @@
-import type {
-  Clock,
-  CurrentTime,
-} from "../../../core/ports/out/clock.js";
+import type { Clock, CurrentTime } from "../../../core/ports/out/clock.js";
 
 export class FixedClock implements Clock {
   private currentTime: CurrentTime;

@@ -6,4 +6,9 @@ export interface ReservationRepository {
   findById(id: string): Promise<Reservation | null>;
 
   findActiveByRoomAndDate(roomId: string, date: string): Promise<Reservation[]>;
+
+  createWithValidation(
+    reservation: Reservation,
+    validate: (existing: readonly Reservation[]) => void,
+  ): Promise<void>;
 }

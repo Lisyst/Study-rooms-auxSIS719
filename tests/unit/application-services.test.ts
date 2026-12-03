@@ -41,6 +41,23 @@ function setup() {
         (r) => r.roomId === roomId && r.date === date && r.status === "active",
       ),
     ),
+
+    createWithValidation: vi.fn(async (reservation, validate) => {
+      const existing = storedReservations.filter(
+        (r) =>
+          r.roomId === reservation.roomId && r.date === reservation.date && r.status === "active",
+      );
+
+      validate(existing);
+
+      const index = storedReservations.findIndex((r) => r.id === reservation.id);
+
+      if (index >= 0) {
+        storedReservations[index] = reservation;
+      } else {
+        storedReservations.push(reservation);
+      }
+    }),
   };
 
   const notifier: Notifier = {
@@ -122,7 +139,7 @@ describe("Application services", () => {
     const result = await service.execute(validCommand);
 
     expect(result.status).toBe("active");
-    expect(deps.reservations.save).toHaveBeenCalledOnce();
+    expect(deps.reservations.createWithValidation).toHaveBeenCalledOnce();
     expect(deps.notifier.notify).toHaveBeenCalledOnce();
   });
 
