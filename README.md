@@ -1,4 +1,3 @@
-
 # Study Rooms - Hexagonal Architecture
 
 A study room reservation management system built with TypeScript and Node.js using Hexagonal Architecture (Ports and Adapters).
