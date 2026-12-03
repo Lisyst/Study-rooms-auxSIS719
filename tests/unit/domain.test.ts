@@ -47,15 +47,11 @@ describe("Reservation domain", () => {
   });
 
   it("rejects a duration greater than 3 hours", () => {
-    expect(() => validateDuration(240)).toThrow(
-      "La duración máxima permitida es 3 horas.",
-    );
+    expect(() => validateDuration(240)).toThrow("La duración máxima permitida es 3 horas.");
   });
 
   it("rejects a duration not divisible by 30", () => {
-    expect(() => validateDuration(45)).toThrow(
-      "La duración debe ser múltiplo de 30 minutos.",
-    );
+    expect(() => validateDuration(45)).toThrow("La duración debe ser múltiplo de 30 minutos.");
   });
 
   it("rejects reservations after closing time", () => {

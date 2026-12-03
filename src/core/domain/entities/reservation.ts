@@ -15,48 +15,20 @@ export interface Reservation {
 
 export type ReservationInput = Omit<Reservation, "status">;
 
-export function createReservation(
-  input: ReservationInput,
-): Reservation {
+export function createReservation(input: ReservationInput): Reservation {
   if (!input.id.trim() || !input.roomId.trim()) {
-    throw new DomainError(
-      "La reserva y la sala deben tener identificadores.",
-    );
+    throw new DomainError("La reserva y la sala deben tener identificadores.");
   }
 
   if (!input.requesterName.trim()) {
-    throw new DomainError(
-      "El nombre del solicitante es obligatorio.",
-    );
+    throw new DomainError("El nombre del solicitante es obligatorio.");
   }
 
-  if (
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-      input.requesterEmail.trim(),
-    )
-  ) {
-    throw new DomainError(
-      "El correo electrónico del solicitante no es válido.",
-    );
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.requesterEmail.trim())) {
+    throw new DomainError("El correo electrónico del solicitante no es válido.");
   }
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date)) {
-    throw new DomainError(
-      "La fecha debe tener el formato YYYY-MM-DD.",
-    );
-  }
-
-  const [year, month, day] = input.date.split("-").map(Number);
-  const parsed = new Date(Date.UTC(year, month - 1, day));
-
-  if (
-    year < 100 ||
-    parsed.getUTCFullYear() !== year ||
-    parsed.getUTCMonth() + 1 !== month ||
-    parsed.getUTCDate() !== day
-  ) {
-    throw new DomainError("La fecha indicada no es válida.");
-  }
+  validateReservationDate(input.date);
 
   return {
     ...input,
@@ -68,9 +40,7 @@ export function createReservation(
   };
 }
 
-export function cancelReservation(
-  reservation: Reservation,
-): Reservation {
+export function cancelReservation(reservation: Reservation): Reservation {
   if (reservation.status === "cancelled") {
     throw new DomainError("La reserva ya está cancelada.");
   }
@@ -79,4 +49,22 @@ export function cancelReservation(
     ...reservation,
     status: "cancelled",
   };
+}
+
+export function validateReservationDate(date: string): void {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new DomainError("La fecha debe tener el formato YYYY-MM-DD.");
+  }
+
+  const [year, month, day] = date.split("-").map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+
+  if (
+    year < 100 ||
+    parsed.getUTCFullYear() !== year ||
+    parsed.getUTCMonth() + 1 !== month ||
+    parsed.getUTCDate() !== day
+  ) {
+    throw new DomainError("La fecha indicada no es válida.");
+  }
 }

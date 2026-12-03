@@ -6,11 +6,7 @@ export interface Room {
   readonly capacity: number;
 }
 
-export function createRoom(
-  id: string,
-  name: string,
-  capacity: number,
-): Room {
+export function createRoom(id: string, name: string, capacity: number): Room {
   if (!id.trim()) {
     throw new DomainError("El identificador de la sala es obligatorio.");
   }
@@ -20,9 +16,7 @@ export function createRoom(
   }
 
   if (!Number.isInteger(capacity) || capacity <= 0) {
-    throw new DomainError(
-      "La capacidad de la sala debe ser un entero mayor que cero.",
-    );
+    throw new DomainError("La capacidad de la sala debe ser un entero mayor que cero.");
   }
 
   return {
