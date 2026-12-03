@@ -5,9 +5,9 @@
   "description": "Study room reservation system using Hexagonal Architecture",
   "type": "module",
   "scripts": {
-    "dev": "tsx src/main.ts",
+    "dev": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "build": "tsc",
-    "start": "node dist/main.js",
+    "start": "node --env-file-if-exists=.env dist/main.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
@@ -16,7 +16,7 @@
     "check:types": "tsc --noEmit",
     "check:deps": "depcruise src --config .dependency-cruiser.cjs"
   },
-  "author": "Sergio Moises Apaza Caballero",
+  "author": "Lised Ariane Salazar Huanaco",
   "license": "MIT",
   "packageManager": "pnpm@10.33.0",
   "devDependencies": {
